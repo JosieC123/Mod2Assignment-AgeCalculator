@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="Mod2Assignment.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="Age calculator!"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" 
+                HorizontalOptions="Start"/>
+
+            <Label
+                Text="Select Your Birthday"
+                SemanticProperties.HeadingLevel="Level8" 
+                HorizontalOptions="Start"/>
+            
+            <DatePicker 
+                x:Name="DateInp" 
+                Format="D" 
+                MaximumDate="{x:Static sys:DateTime.Today}" />
+            <Picker
+                x:Name="CountryPicker"
+                Title="Select Your Country"
+                HorizontalOptions="Start">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>United States</x:String>
+                        <x:String>United Kingdom</x:String>
+                        <x:String>Canada</x:String>
+                        <x:String>Japan</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label
+                x:Name="ResultLbl"
+                Text=""
+                SemanticProperties.HeadingLevel="Level1" 
+                HorizontalOptions="Start"
+                HorizontalTextAlignment="Start"/>
+
+            <Button
+                x:Name="CalcBtn"
+                Text="Calculate" 
+                SemanticProperties.Hint="calculates age till 21"
+                Clicked="OnAgeCalc"
+                HorizontalOptions="Start" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
